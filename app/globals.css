@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Avenir Next", "Noto Sans", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  --color-brand-50: #edf6ff;
+  --color-brand-100: #d7eaff;
+  --color-brand-200: #b2d7fb;
+  --color-brand-300: #82bcf1;
+  --color-brand-400: #4f9de5;
+  --color-brand-500: #297fcb;
+  --color-brand-600: #1666af;
+  --color-brand-700: #14558f;
+  --color-brand-800: #124773;
+  --color-brand-900: #0c3457;
+  --color-brand-950: #08253f;
+
+  --color-accent-400: #f5a549;
+  --color-accent-500: #f28a1a;
+  --color-accent-600: #db760f;
+
+  --color-forest-900: #0b3d2e;
+  --color-forest-800: #14513f;
+  --color-forest-700: #1f664f;
+  --color-leaf-600: #2e7d32;
+  --color-earth-700: #5d4037;
+  --color-mist-100: #eef6f1;
+  --color-mist-200: #ddece4;
+  --color-ink-900: #1b2a24;
+  --color-ink-800: #25352f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  line-height: 1.7;
+  background:
+    radial-gradient(circle at 15% -20%, rgba(11, 61, 46, 0.1), transparent 35%),
+    linear-gradient(180deg, #f6faf7 0%, #f3f8f5 100%);
+  color: var(--color-ink-900);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.01em;
+}
+
+@layer utilities {
+  .forest-surface {
+    background:
+      linear-gradient(160deg, rgba(237, 245, 240, 0.98), rgba(218, 233, 224, 0.96)),
+      radial-gradient(circle at 80% 15%, rgba(46, 125, 50, 0.1), transparent 35%);
+  }
+
+  .forest-deep {
+    background:
+      linear-gradient(180deg, rgba(20, 81, 63, 0.95), rgba(11, 61, 46, 1)),
+      radial-gradient(circle at 18% 12%, rgba(46, 125, 50, 0.28), transparent 40%);
+  }
+
+  .forest-texture {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .forest-texture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(11, 61, 46, 0.1) 1px, transparent 1px),
+      radial-gradient(rgba(46, 125, 50, 0.075) 1px, transparent 1px);
+    background-position:
+      0 0,
+      16px 16px;
+    background-size:
+      32px 32px,
+      32px 32px;
+    opacity: 0.5;
+  }
+
+  .section-fade-top {
+    background:
+      linear-gradient(180deg, rgba(246, 250, 247, 0.8), rgba(246, 250, 247, 0)),
+      linear-gradient(180deg, rgba(11, 61, 46, 0.03), rgba(11, 61, 46, 0));
+  }
+
+  .forest-pattern-soft {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .forest-pattern-soft::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 8% 20%, rgba(46, 125, 50, 0.1), transparent 18%),
+      radial-gradient(circle at 88% 75%, rgba(11, 61, 46, 0.08), transparent 20%),
+      conic-gradient(from 220deg at 88% 8%, rgba(46, 125, 50, 0.08), transparent 25%, rgba(11, 61, 46, 0.08), transparent 55%);
+    opacity: 0.9;
+  }
+
+  .leaf-pattern {
+    background-image:
+      radial-gradient(ellipse at 12% 24%, rgba(11, 61, 46, 0.08), transparent 30%),
+      radial-gradient(ellipse at 86% 70%, rgba(46, 125, 50, 0.08), transparent 28%);
+  }
+
+  .glass-nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .leaf-glow {
+    filter: drop-shadow(0 10px 22px rgba(18, 85, 67, 0.24));
+  }
+
+  .floating-will-change {
+    will-change: transform;
+  }
 }
