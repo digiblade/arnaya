@@ -306,8 +306,8 @@ export const testimonials: Testimonial[] = [
 
 export const bankDetails: BankDetails = {
   accountName: "Aranya Gurukulam Foundation",
-  accountNumber: "12345678901234",
-  ifscCode: "SBIN0001234",
+  accountNumber: "44700210889",
+  ifscCode: "SBIN0030243",
   bankName: "State Bank of India",
 };
 
